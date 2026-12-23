@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food.dash - Trang chủ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap" rel="stylesheet">
+    <link href="styles/style.css" type="text/css" rel="stylesheet">
+    <script src="script/script.js" charset="UTF-8" defer></script>
+</head>
+<body>
+    <div id="outer">
+        <nav>
+            <ul class="site-pages">
+                <li><a href="index.html" class="active">Trang chủ</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="register.html">Đăng ký</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="nav-filter active" data-filter="Tất cả">Tất cả (<span id="count-all">0</span>)</a></li>
+                <li><a href="#" class="nav-filter" data-filter="Sáng">Bữa sáng</a></li>
+                <li><a href="#" class="nav-filter" data-filter="Trưa">Bữa trưa</a></li>
+                <li><a href="#" class="nav-filter" data-filter="Tối">Bữa tối</a></li>
+                <li><a href="#" class="nav-filter" data-filter="Ăn vặt">Ăn vặt</a></li>
+                <li><a href="#add-entry" id="toggle-form-link">+ Thêm món</a></li>
+            </ul>
+        </nav>
+
+        <div id="container">
+            <article>
+                <header>
+                    <h1>Nhật Ký Món Ăn Của Tôi</h1>
+                    <p class="subtitle">Ghi chép hương vị mỗi ngày — <span id="current-view-label">Tất cả</span></p>
+                </header>
+
+                <div class="search-bar toolbar-row">
+    			<input type="text" id="search-input" placeholder="Tìm tên món ăn hoặc ghi chú...">
+    			<button type="button" id="export-excel-btn" class="btn-submit">Lưu Excel (.csv)</button>
+					</div>
+
+                <section id="add-entry" class="entry-form-box">
+                    <h2>+ Ghi lại món mới</h2>
+                    <form id="food-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="food-name">Tên món ăn *</label>
+                                <input type="text" id="food-name" placeholder="VD: Bún bò Huế, Bánh mì..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="meal-type">Bữa ăn</label>
+                                <select id="meal-type">
+                                    <option value="Sáng">Bữa sáng</option>
+                                    <option value="Trưa">Bữa trưa</option>
+                                    <option value="Tối">Bữa tối</option>
+                                    <option value="Ăn vặt">Ăn vặt</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="food-date">Ngày thưởng thức</label>
+                                <input type="date" id="food-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="food-rating">Đánh giá</label>
+                                <select id="food-rating">
+                                    <option value="5">★★★★★ (5/5)</option>
+                                    <option value="4" selected>★★★★☆ (4/5)</option>
+                                    <option value="3">★★★☆☆ (3/5)</option>
+                                    <option value="2">★★☆☆☆ (2/5)</option>
+                                    <option value="1">★☆☆☆☆ (1/5)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="food-calories">Calo (kcal)</label>
+                                <input type="number" id="food-calories" placeholder="450" min="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="food-image">Link ảnh (tùy chọn)</label>
+                            <input type="url" id="food-image" placeholder="gán link ảnh của món ăn vào đây">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="food-notes">Ghi chú riêng</label>
+                            <textarea id="food-notes" rows="2" placeholder="cảm nhận, địa điểm quán..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Lưu vào nhật ký</button>
+                    </form>
+                </section>
+
+                <div id="food-list"></div>
+            </article>
+        </div>
+    </div>
+</body>
+</html>
