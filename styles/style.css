@@ -41,8 +41,29 @@ body {
     box-shadow: 0 10px 30px rgba(54, 61, 55, 0.14);
     position: relative;
 }
+.site-header {
+    margin-bottom: 18px;
+}
 
-/* Thanh menu nổi đè lên viền trái */
+.brand-lockup {
+    margin: 0 0 6px 0;
+    line-height: 0;
+}
+
+.brand-banner-logo {
+    height: 64px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+@media only screen and (max-width: 850px) {
+    .brand-banner-logo {
+        height: 48px;
+    }
+}
+
 nav {
     background-color: var(--accent);
     position: fixed;
