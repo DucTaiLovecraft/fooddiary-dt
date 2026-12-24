@@ -2,13 +2,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const USERS_KEY = 'food_dash_users_v1';
     const SESSION_KEY = 'food_dash_session_v1';
     const BLOG_KEY = 'food_dash_blog_posts_v1';
+    const BMI_KEY = 'food_dash_bmi_history_v1';
 
     const DEFAULT_ADMIN = {
-        fullname: 'Chủ Website (Admin)',
+        fullname: 'Chủ trang web (Admin)',
         username: 'admin',
         email: 'admin@fooddash.local',
         phone: '0798365565',
-        dob: '2001-05-11',
+        dob: '2001-11-05',
         passwordHash: simpleHash('admin123'),
         role: 'admin'
     };
@@ -79,7 +80,27 @@ document.addEventListener('DOMContentLoaded', () => {
         return Boolean(session && session.role === 'admin');
     }
 
-    // --- ĐĂNG KÝ (Kiểm tra ràng buộc chuỗi, số điện thoại, ngày sinh, email, mật khẩu) ---
+    function classifyBMI(bmi) {
+        if (bmi < 18.5) return 'Thiếu cân';
+        if (bmi < 25) return 'Bình thường';
+        if (bmi < 30) return 'Thừa cân';
+        return 'Béo phì';
+    }
+
+    // --- CHUYỂN TAB ĐĂNG KÝ / ĐĂNG NHẬP ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const authPanels = document.querySelectorAll('.auth-panel');
+    if (tabButtons.length && authPanels.length) {
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.dataset.tab;
+                tabButtons.forEach(b => b.classList.toggle('active', b === btn));
+                authPanels.forEach(panel => panel.classList.toggle('hidden', panel.id !== targetId));
+            });
+        });
+    }
+
+    // --- ĐĂNG KÝ ---
     const registerForm = document.getElementById('register-form');
     const registerFeedback = document.getElementById('register-feedback');
 
@@ -97,7 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const agreed = document.getElementById('reg-terms').checked;
 
             const errors = [];
-
             if (!fullname || !/^[\p{L}\s.'-]{2,60}$/u.test(fullname)) {
                 errors.push('Họ và tên phải là chuỗi hợp lệ (từ 2 ký tự, không bỏ trống).');
             }
@@ -136,9 +156,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (errors.length > 0) {
-                const message = errors.join('\n');
                 registerFeedback.innerHTML = `<div class="feedback-error">${errors.map(err => `<div>• ${escapeHTML(err)}</div>`).join('')}</div>`;
-                alert('Vui lòng kiểm tra lại thông tin đăng ký:\n' + message);
+                alert('Vui lòng kiểm tra lại thông tin đăng ký:\n' + errors.join('\n'));
                 return;
             }
 
@@ -154,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             localStorage.setItem(USERS_KEY, JSON.stringify(users));
 
-            registerFeedback.innerHTML = `<p class="feedback-success">Đăng ký thành công! Bạn có thể <a href="login.html">đăng nhập</a> ngay.</p>`;
+            registerFeedback.innerHTML = `<p class="feedback-success">Đăng ký thành công! Bạn có thể chuyển sang tab <strong>Đăng nhập</strong>.</p>`;
             alert(`Đăng ký thành công cho tài khoản "${username}"!`);
             registerForm.reset();
         });
@@ -189,14 +208,8 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
             const password = document.getElementById('login-password').value;
-
-            if (!identifier || !password) {
-                loginFeedback.innerHTML = `<p class="feedback-error">Vui lòng nhập đầy đủ tên đăng nhập/email và mật khẩu.</p>`;
-                alert('Vui lòng nhập đầy đủ thông tin đăng nhập.');
-                return;
-            }
-
             const users = getUsers();
+
             const found = users.find(u =>
                 (u.username.toLowerCase() === identifier || u.email.toLowerCase() === identifier) &&
                 u.passwordHash === simpleHash(password)
@@ -219,6 +232,136 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 window.location.href = 'blog.html';
             }, 500);
+        });
+    }
+
+    // --- TÍNH BMI ---
+    const bmiForm = document.getElementById('bmi-form');
+    const bmiResult = document.getElementById('bmi-result');
+    const bmiHistory = document.getElementById('bmi-history');
+
+    function getBmiHistory() {
+        try {
+            return JSON.parse(localStorage.getItem(BMI_KEY) || '[]');
+        } catch {
+            return [];
+        }
+    }
+
+    function renderBmiHistory() {
+        if (!bmiHistory) return;
+        const list = getBmiHistory();
+        if (!list.length) {
+            bmiHistory.innerHTML = '';
+            return;
+        }
+        bmiHistory.innerHTML = `
+            <section class="content-card">
+                <h2>Lịch sử tính gần đây</h2>
+                ${list.slice(0, 5).map(item => `
+                    <p class="entry-meta">
+                        ${escapeHTML(item.date)} · ${item.height} cm / ${item.weight} kg · <strong>BMI ${item.bmi}</strong> (${escapeHTML(item.status)})
+                    </p>
+                `).join('')}
+            </section>
+        `;
+    }
+
+    if (bmiForm && bmiResult) {
+        renderBmiHistory();
+        bmiForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const height = parseFloat(document.getElementById('bmi-height').value);
+            const weight = parseFloat(document.getElementById('bmi-weight').value);
+
+            if (!height || !weight || height < 80 || height > 250 || weight < 20 || weight > 300) {
+                bmiResult.innerHTML = `<p class="feedback-error">Vui lòng nhập chiều cao (80–250 cm) và cân nặng (20–300 kg) hợp lệ.</p>`;
+                return;
+            }
+
+            const meters = height / 100;
+            const bmi = Number((weight / (meters * meters)).toFixed(1));
+            const status = classifyBMI(bmi);
+
+            const history = getBmiHistory();
+            history.unshift({
+                height,
+                weight,
+                bmi,
+                status,
+                date: new Date().toLocaleDateString('vi-VN')
+            });
+            localStorage.setItem(BMI_KEY, JSON.stringify(history));
+
+            bmiResult.innerHTML = `
+                <div class="feedback-success">
+                    <strong>BMI của bạn: ${bmi}</strong> — Phân loại: <strong>${escapeHTML(status)}</strong>.
+                    Bạn có thể sang trang <a href="diet.html">Tư vấn ăn</a> để xem gợi ý khẩu phần.
+                </div>
+            `;
+            renderBmiHistory();
+        });
+    }
+
+    // --- TƯ VẤN CHẾ ĐỘ ĂN UỐNG ---
+    const dietForm = document.getElementById('diet-form');
+    const dietResult = document.getElementById('diet-result');
+
+    if (dietForm && dietResult) {
+        const lastBmi = getBmiHistory()[0];
+        if (lastBmi) {
+            document.getElementById('diet-height').value = lastBmi.height;
+            document.getElementById('diet-weight').value = lastBmi.weight;
+        }
+
+        dietForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const height = parseFloat(document.getElementById('diet-height').value);
+            const weight = parseFloat(document.getElementById('diet-weight').value);
+            const activity = parseFloat(document.getElementById('diet-activity').value);
+            const goal = document.getElementById('diet-goal').value;
+
+            if (!height || !weight || height < 80 || height > 250 || weight < 20 || weight > 300) {
+                dietResult.innerHTML = `<p class="feedback-error">Vui lòng nhập chiều cao và cân nặng hợp lệ.</p>`;
+                return;
+            }
+
+            const bmi = weight / Math.pow(height / 100, 2);
+            const status = classifyBMI(bmi);
+            // Ước lượng nhanh TDEE tham khảo (không phân biệt giới tính ở form rút gọn)
+            let calories = Math.round(weight * 24 * activity);
+            let tips = [];
+
+            if (goal === 'lose') {
+                calories = Math.max(1200, calories - 350);
+                tips = [
+                    'Ưu tiên rau xanh, canh thanh đạm và đạm nạc (ức gà, cá, đậu hũ) ở mỗi bữa.',
+                    'Giảm đồ chiên ngập dầu, nước ngọt và ăn vặt muộn sau 20h.',
+                    'Chia thành 3 bữa chính + 1 bữa phụ nhẹ (trái cây ít ngọt, sữa chua không đường).'
+                ];
+            } else if (goal === 'gain') {
+                calories += 350;
+                tips = [
+                    'Tăng tinh bột tốt (cơm, khoai, bún/phở) kết hợp trứng, thịt, cá, các loại hạt.',
+                    'Uống thêm 1–2 ly sữa hoặc sinh tố sau bữa ăn chính.',
+                    'Duy trì tập luyện sức bền nhẹ để ưu tiên tăng cơ thay vì tích mỡ.'
+                ];
+            } else {
+                tips = [
+                    'Giữ đĩa ăn cân đối: ~1/2 rau củ, ~1/4 tinh bột, ~1/4 đạm.',
+                    'Uống đủ nước (khoảng 30–35 ml/kg cân nặng/ngày).',
+                    'Đối chiếu calo thực tế với nhật ký ở Trang chủ để điều chỉnh theo tuần.'
+                ];
+            }
+
+            dietResult.innerHTML = `
+                <div class="feedback-success">
+                    <div><strong>BMI ước tính: ${bmi.toFixed(1)} (${escapeHTML(status)})</strong> · Mức năng lượng tham khảo: <strong>~${calories} kcal/ngày</strong></div>
+                    <ul class="advice-list">
+                        ${tips.map(t => `<li>${escapeHTML(t)}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
         });
     }
 
@@ -245,13 +388,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (blogList) {
         const adminMode = isAdmin();
-
         if (blogBanner) {
             if (adminMode) {
                 blogBanner.innerHTML = `<p>Chế độ <strong>Chủ trang web</strong>: Bạn có quyền viết và xóa bài blog.</p>`;
                 blogEditor?.classList.remove('hidden');
             } else {
-                blogBanner.innerHTML = `<p>Chế độ đọc: Chỉ chủ trang web mới được viết bài. <a href="login.html">Đăng nhập admin</a></p>`;
+                blogBanner.innerHTML = `<p>Chế độ đọc: Chỉ chủ trang web mới được viết bài. <a href="register.html">Đăng nhập admin</a></p>`;
                 blogEditor?.classList.add('hidden');
             }
         }
@@ -290,12 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         blogForm?.addEventListener('submit', (e) => {
             e.preventDefault();
-            if (!isAdmin()) {
-                if (blogFeedback) {
-                    blogFeedback.innerHTML = `<p class="feedback-error">Chỉ chủ trang web mới được đăng bài.</p>`;
-                }
-                return;
-            }
+            if (!isAdmin()) return;
 
             const title = document.getElementById('blog-title').value.trim();
             const tag = document.getElementById('blog-tag').value;
@@ -305,24 +442,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const posts = getPosts();
             const now = new Date();
             const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-
             posts.unshift({ id: Date.now(), title, tag, date: dateStr, excerpt });
             localStorage.setItem(BLOG_KEY, JSON.stringify(posts));
 
             blogForm.reset();
-            if (blogFeedback) {
-                blogFeedback.innerHTML = `<p class="feedback-success">Đã đăng bài blog mới.</p>`;
-            }
+            if (blogFeedback) blogFeedback.innerHTML = `<p class="feedback-success">Đã đăng bài blog mới.</p>`;
             renderPosts(blogSearch ? blogSearch.value : '');
         });
 
         blogList.addEventListener('click', (e) => {
-            if (!e.target.classList.contains('btn-delete-blog')) return;
-            if (!isAdmin()) return;
-
+            if (!e.target.classList.contains('btn-delete-blog') || !isAdmin()) return;
             const id = Number(e.target.dataset.id);
             if (!confirm('Xóa bài blog này?')) return;
-
             const updated = getPosts().filter(p => p.id !== id);
             localStorage.setItem(BLOG_KEY, JSON.stringify(updated));
             renderPosts(blogSearch ? blogSearch.value : '');

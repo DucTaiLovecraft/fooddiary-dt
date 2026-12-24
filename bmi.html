@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food.dash - Tính BMI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap" rel="stylesheet">
+    <link href="styles/style.css" type="text/css" rel="stylesheet">
+    <script src="script/pages.js" charset="UTF-8" defer></script>
+</head>
+<body>
+    <div id="outer">
+        <nav>
+            <ul class="site-pages">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="bmi.html" class="active">Tính BMI</a></li>
+                <li><a href="diet.html">Tư vấn ăn</a></li>
+                <li><a href="register.html">Đăng ký</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+
+        <div id="container">
+            <article>
+                <header>
+                    <h1>Tính Chỉ Số BMI</h1>
+                    <p class="subtitle">Ước lượng thể trạng cho người trưởng thành (BMI = cân nặng / chiều cao²)</p>
+                </header>
+
+                <section class="entry-form-box">
+                    <form id="bmi-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bmi-height">Chiều cao (cm) *</label>
+                                <input type="number" id="bmi-height" min="80" max="250" step="0.1" placeholder="165" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bmi-weight">Cân nặng (kg) *</label>
+                                <input type="number" id="bmi-weight" min="20" max="300" step="0.1" placeholder="58" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Tính BMI</button>
+                    </form>
+                    <div id="bmi-result" class="form-feedback" aria-live="polite"></div>
+                </section>
+
+                <section class="content-card">
+                    <h2>Bảng tham chiếu nhanh</h2>
+                    <p class="entry-meta">
+                        &lt; 18.5: Thiếu cân · 18.5 – 24.9: Bình thường · 25.0 – 29.9: Thừa cân · ≥ 30.0: Béo phì
+                    </p>
+                </section>
+
+                <div id="bmi-history"></div>
+            </article>
+        </div>
+    </div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Food.dash - Đăng ký tài khoản</title>
+    <title>Food.dash - Đăng ký &amp; Đăng nhập</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap" rel="stylesheet">
@@ -17,7 +17,8 @@
                 <li><a href="index.html">Trang chủ</a></li>
                 <li><a href="about.html">Giới thiệu</a></li>
                 <li><a href="blog.html">Blog</a></li>
-                <li><a href="login.html">Đăng nhập</a></li>
+                <li><a href="bmi.html">Tính BMI</a></li>
+                <li><a href="diet.html">Tư vấn ăn</a></li>
                 <li><a href="register.html" class="active">Đăng ký</a></li>
                 <li><a href="contact.html">Liên hệ</a></li>
             </ul>
@@ -26,11 +27,19 @@
         <div id="container">
             <article>
                 <header>
-                    <h1>Đăng Ký Tài Khoản</h1>
-                    <p class="subtitle">Tạo tài khoản thành viên để đồng bộ sổ tay ẩm thực</p>
+                    <h1>Tài Khoản Food.dash</h1>
+                    <p class="subtitle">Đăng ký thành viên mới hoặc đăng nhập vào sổ tay ẩm thực</p>
                 </header>
 
-                <section class="entry-form-box">
+                <div id="auth-status-box" class="content-card"></div>
+
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="tab-btn active" data-tab="register-panel">Đăng ký</button>
+                    <button type="button" class="tab-btn" data-tab="login-panel">Đăng nhập</button>
+                </div>
+
+                <section id="register-panel" class="entry-form-box auth-panel">
+                    <h2>Đăng ký tài khoản</h2>
                     <form id="register-form" novalidate>
                         <div class="form-row">
                             <div class="form-group">
@@ -78,6 +87,27 @@
                         <button type="submit" class="btn-submit">Tạo tài khoản</button>
                     </form>
                     <div id="register-feedback" class="form-feedback" aria-live="polite"></div>
+                </section>
+
+                <section id="login-panel" class="entry-form-box auth-panel hidden">
+                    <h2>Đăng nhập</h2>
+                    <form id="login-form" novalidate>
+                        <div class="form-group">
+                            <label for="login-identifier">Tên đăng nhập hoặc Email *</label>
+                            <input type="text" id="login-identifier" placeholder="admin hoặc foodlover99" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Mật khẩu *</label>
+                            <input type="password" id="login-password" placeholder="Nhập mật khẩu" required>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Đăng nhập</button>
+                    </form>
+                    <p class="entry-meta auth-hint">
+                        Tài khoản demo chủ web: <strong>admin</strong> / <strong>admin123</strong>.
+                    </p>
+                    <div id="login-feedback" class="form-feedback" aria-live="polite"></div>
                 </section>
             </article>
         </div>

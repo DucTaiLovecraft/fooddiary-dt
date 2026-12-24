@@ -421,17 +421,45 @@ input:focus, select:focus, textarea:focus {
         border-right: none;
     }
 
-    #container {
+#container {
         width: 100%;
         margin-left: 0;
         border-left: 24px solid var(--accent);
     }
 
-    #outer {
+#outer {
         margin-left: 0;
     }
 
     article {
         padding: 25px 20px;
     }
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tab-btn {
+    background-color: var(--pg-color);
+    color: var(--text-color);
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background-color: var(--text-color);
+    color: #ffffff;
+}
+
+.advice-list {
+    margin: 8px 0 0 18px;
+    padding: 0;
+}
 }
