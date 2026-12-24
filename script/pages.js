@@ -179,7 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- ĐĂNG NHẬP ---
     const loginForm = document.getElementById('login-form');
     const loginFeedback = document.getElementById('login-feedback');
     const authStatusBox = document.getElementById('auth-status-box');
@@ -303,7 +302,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- TƯ VẤN CHẾ ĐỘ ĂN UỐNG ---
     const dietForm = document.getElementById('diet-form');
     const dietResult = document.getElementById('diet-result');
 
@@ -365,7 +363,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- BLOG (CHỈ ADMIN MỚI ĐƯỢC VIẾT / XÓA) ---
     const blogList = document.getElementById('blog-list');
     const blogSearch = document.getElementById('blog-search');
     const blogEditor = document.getElementById('admin-blog-editor');
@@ -460,7 +457,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- LIÊN HỆ ---
     const contactForm = document.getElementById('contact-form');
     const contactFeedback = document.getElementById('contact-feedback');
 
