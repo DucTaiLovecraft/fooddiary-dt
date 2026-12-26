@@ -40,7 +40,10 @@ body {
     border-right: 1px solid var(--accent-2);
     box-shadow: 0 10px 30px rgba(54, 61, 55, 0.14);
     position: relative;
+    display: flex;
+    flex-direction: column;
 }
+
 .site-header {
     margin-bottom: 18px;
 }
@@ -56,12 +59,6 @@ body {
     max-width: 100%;
     object-fit: contain;
     display: block;
-}
-
-@media only screen and (max-width: 850px) {
-    .brand-banner-logo {
-        height: 48px;
-    }
 }
 
 nav {
@@ -123,8 +120,9 @@ nav > ul > li > a.active {
 }
 
 article {
-    padding: 45px 50px;
+    padding: 45px 50px 28px;
     line-height: 1.7em;
+    flex: 1 0 auto;
 }
 
 header h1 {
@@ -283,8 +281,37 @@ input:focus, select:focus, textarea:focus {
     font-weight: normal;
 }
 
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tab-btn {
+    background-color: var(--pg-color);
+    color: var(--text-color);
+    border: 1px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background-color: var(--text-color);
+    color: #ffffff;
+}
+
 .auth-hint {
     margin-top: 10px;
+}
+
+.advice-list {
+    margin: 8px 0 0 18px;
+    padding: 0;
 }
 
 .form-feedback {
@@ -396,6 +423,75 @@ input:focus, select:focus, textarea:focus {
     padding: 20px 0;
 }
 
+/* --- FOOTER (BÁM ĐÁY #container, CHỮ NHỎ, 2 CỘT DỌC) --- */
+.site-footer {
+    margin-top: auto;
+    padding: 16px 50px 22px;
+    border-top: 1px dashed var(--accent-2);
+    background-color: #f1f6dc;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.footer-logo {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.footer-site-name {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(96px, max-content));
+    justify-content: center;
+    column-gap: 14px;
+    margin-bottom: 10px;
+}
+
+.footer-links .footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.footer-links a {
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--accent-2);
+    background-color: var(--pg-color);
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-links a:hover {
+    background-color: var(--text-color);
+    color: #ffffff;
+}
+
+.footer-meta p {
+    margin: 2px 0;
+    font-size: 10px;
+    color: var(--accent-2);
+}
+
 @media only screen and (max-width: 850px) {
     nav {
         position: static;
@@ -421,45 +517,25 @@ input:focus, select:focus, textarea:focus {
         border-right: none;
     }
 
-#container {
+    #container {
         width: 100%;
         margin-left: 0;
         border-left: 24px solid var(--accent);
     }
 
-#outer {
+    #outer {
         margin-left: 0;
     }
 
     article {
-        padding: 25px 20px;
+        padding: 25px 20px 18px;
     }
-.auth-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-}
 
-.tab-btn {
-    background-color: var(--pg-color);
-    color: var(--text-color);
-    border: 1px solid var(--accent-2);
-    border-radius: 6px;
-    padding: 7px 14px;
-    font-family: inherit;
-    font-size: 12px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
+    .brand-banner-logo {
+        height: 48px;
+    }
 
-.tab-btn.active,
-.tab-btn:hover {
-    background-color: var(--text-color);
-    color: #ffffff;
-}
-
-.advice-list {
-    margin: 8px 0 0 18px;
-    padding: 0;
-}
+    .site-footer {
+        padding: 14px 20px 18px;
+    }
 }

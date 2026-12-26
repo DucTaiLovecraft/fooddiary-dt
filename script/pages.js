@@ -90,14 +90,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- CHUYỂN TAB ĐĂNG KÝ / ĐĂNG NHẬP ---
     const tabButtons = document.querySelectorAll('.tab-btn');
     const authPanels = document.querySelectorAll('.auth-panel');
+    function activateAuthTab(tabId) {
+        tabButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        authPanels.forEach(panel => panel.classList.toggle('hidden', panel.id !== tabId));
+    }
     if (tabButtons.length && authPanels.length) {
         tabButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const targetId = btn.dataset.tab;
-                tabButtons.forEach(b => b.classList.toggle('active', b === btn));
-                authPanels.forEach(panel => panel.classList.toggle('hidden', panel.id !== targetId));
-            });
+            btn.addEventListener('click', () => activateAuthTab(btn.dataset.tab));
         });
+        if (window.location.hash === '#login') {
+            activateAuthTab('login-panel');
+        }
     }
 
     // --- ĐĂNG KÝ ---
@@ -179,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- ĐĂNG NHẬP ---
     const loginForm = document.getElementById('login-form');
     const loginFeedback = document.getElementById('login-feedback');
     const authStatusBox = document.getElementById('auth-status-box');
@@ -302,8 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- TƯ VẤN CHẾ ĐỘ ĂN UỐNG ---
     const dietForm = document.getElementById('diet-form');
     const dietResult = document.getElementById('diet-result');
+
 
     if (dietForm && dietResult) {
         const lastBmi = getBmiHistory()[0];
@@ -326,7 +332,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const bmi = weight / Math.pow(height / 100, 2);
             const status = classifyBMI(bmi);
-            // Ước lượng nhanh TDEE tham khảo (không phân biệt giới tính ở form rút gọn)
             let calories = Math.round(weight * 24 * activity);
             let tips = [];
 
@@ -363,6 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- BLOG ---
     const blogList = document.getElementById('blog-list');
     const blogSearch = document.getElementById('blog-search');
     const blogEditor = document.getElementById('admin-blog-editor');
@@ -390,10 +396,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 blogBanner.innerHTML = `<p>Chế độ <strong>Chủ trang web</strong>: Bạn có quyền viết và xóa bài blog.</p>`;
                 blogEditor?.classList.remove('hidden');
             } else {
-                blogBanner.innerHTML = `<p>Chế độ đọc: Chỉ chủ trang web mới được viết bài. <a href="register.html">Đăng nhập admin</a></p>`;
+                blogBanner.innerHTML = `<p>Chế độ đọc: Chỉ chủ trang web mới được viết bài. <a href="register.html#login">Đăng nhập admin</a></p>`;
                 blogEditor?.classList.add('hidden');
             }
         }
+
 
         const renderPosts = (query = '') => {
             const q = query.toLowerCase().trim();
@@ -457,6 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- LIÊN HỆ ---
     const contactForm = document.getElementById('contact-form');
     const contactFeedback = document.getElementById('contact-feedback');
 

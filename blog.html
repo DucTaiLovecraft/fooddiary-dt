@@ -17,7 +17,7 @@
                 <li><a href="index.html">Trang chủ</a></li>
                 <li><a href="about.html">Giới thiệu</a></li>
                 <li><a href="blog.html" class="active">Blog</a></li>
-				<li><a href="bmi.html">Tính BMI</a></li>
+                <li><a href="bmi.html">Tính BMI</a></li>
                 <li><a href="diet.html">Tư vấn ăn</a></li>
                 <li><a href="register.html">Đăng ký</a></li>
                 <li><a href="contact.html">Liên hệ</a></li>
@@ -26,10 +26,45 @@
 
         <div id="container">
             <article>
-                <header>
-                    <h1>Góc Blog Ẩm Thực</h1>
-                    <p class="subtitle">Chia sẻ công thức, mẹo vặt và review quán ngon</p>
+                <header class="site-header">
+                    <div class="brand-row">
+                        <a href="index.html" class="brand-logo-link" aria-label="Trang chủ Food.dash">
+                            <img src="images/logo.png" alt="Logo Food DT" class="brand-banner-logo">
+                        </a>
+                        <div>
+                            <h1>Góc Blog Ẩm Thực</h1>
+                            <p class="subtitle">Chia sẻ công thức, mẹo vặt và review quán ngon</p>
+                        </div>
+                    </div>
                 </header>
+
+                <div id="blog-role-banner" class="content-card"></div>
+
+                <section id="admin-blog-editor" class="entry-form-box hidden">
+                    <h2>Đăng bài blog mới</h2>
+                    <form id="blog-post-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="blog-title">Tiêu đề *</label>
+                                <input type="text" id="blog-title" placeholder="Nhập tiêu đề bài viết..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="blog-tag">Chuyên mục</label>
+                                <select id="blog-tag">
+                                    <option value="Công thức">Công thức</option>
+                                    <option value="Dinh dưỡng">Dinh dưỡng</option>
+                                    <option value="Review">Review</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="blog-excerpt">Nội dung tóm tắt *</label>
+                            <textarea id="blog-excerpt" rows="3" placeholder="Viết nội dung bài blog..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Đăng bài</button>
+                    </form>
+                    <div id="blog-feedback" class="form-feedback" aria-live="polite"></div>
+                </section>
 
                 <div class="search-bar">
                     <input type="text" id="blog-search" placeholder="Tìm bài viết blog...">
@@ -37,6 +72,33 @@
 
                 <div id="blog-list"></div>
             </article>
+
+            <footer class="site-footer">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand-logo-link" aria-label="Trang chủ Food.dash">
+                        <img src="images/logo.png" alt="Logo Food DT" class="footer-logo">
+                    </a>
+                    <span class="footer-site-name">Food.dash</span>
+                </div>
+
+                <div class="footer-links" role="navigation" aria-label="Liên kết nhanh">
+                    <div class="footer-col">
+                        <a href="index.html">Trang chủ</a>
+                        <a href="about.html">Giới thiệu</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                    <div class="footer-col">
+                        <a href="bmi.html">Tính BMI</a>
+                        <a href="diet.html">Tư vấn ăn</a>
+                        <a href="contact.html">Liên hệ</a>
+                    </div>
+                </div>
+
+                <div class="footer-meta">
+                    <p>2026, FoodDiary, NPO</p>
+                    <p>Trang web được tạo bởi Võ Đức Tài - CD25CNTT</p>
+                </div>
+            </footer>
         </div>
     </div>
 </body>

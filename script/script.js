@@ -28,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentFilter = 'Tất cả';
     let searchQuery = '';
 
-    // DOM Elements
     const foodForm = document.getElementById('food-form');
     const foodDateInput = document.getElementById('food-date');
     const foodList = document.getElementById('food-list');
@@ -40,7 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const formBox = document.getElementById('add-entry');
     const exportBtn = document.getElementById('export-excel-btn');
 
-    // Khởi tạo ngày hôm nay
     if (foodDateInput) {
         foodDateInput.value = new Date().toISOString().split('T')[0];
     }
@@ -69,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!name) return;
 
-            const newEntry = {
+            entries.unshift({
                 id: Date.now(),
                 name,
                 meal,
@@ -78,9 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 calories: caloriesInput ? parseInt(caloriesInput, 10) : null,
                 image,
                 notes
-            };
-
-            entries.unshift(newEntry);
+            });
             saveEntries();
             renderEntries();
 
@@ -126,8 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (exportBtn) {
         exportBtn.addEventListener('click', () => {
-            const filtered = getFilteredEntries();
-            exportEntriesToExcel(filtered);
+            exportEntriesToExcel(getFilteredEntries());
         });
     }
 
@@ -217,7 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const filtered = getFilteredEntries();
-
         if (!foodList) return;
 
         if (filtered.length === 0) {
