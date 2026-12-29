@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const USERS_KEY = 'food_dash_users_v1';
     const SESSION_KEY = 'food_dash_session_v1';
-    const BLOG_KEY = 'food_dash_blog_posts_v1';
+    const BLOG_KEY = 'food_dash_blog_posts_v2';
     const BMI_KEY = 'food_dash_bmi_history_v1';
 
     const DEFAULT_ADMIN = {
@@ -19,22 +19,49 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 1,
             title: '5 mẹo nấu nước dùng phở trong và ngọt thanh',
             date: '20/12/2026',
+            topic: 'Đồ Ăn',
             tag: 'Công thức',
             excerpt: 'Nướng gừng và hành tím trước khi hầm xương, hớt bọt đều tay và không đậy kín nắp giúp nước phở thơm dịu mà vẫn trong veo.'
         },
         {
             id: 2,
+            title: 'Ký sự ăn vặt chiều mưa Sài Gòn',
+            date: '16/12/2026',
+            topic: 'Đồ Ăn',
+            tag: 'Review',
+            excerpt: 'Từ bánh tráng nướng giòn rụm đến ly trà đào cam sả mát lạnh, những món nhỏ bé nhưng làm ấm cả buổi chiều.'
+        },
+        {
+            id: 3,
+            title: 'Cách ướp sườn cơm tấm mềm và đậm vị',
+            date: '12/12/2026',
+            topic: 'Đồ Ăn',
+            tag: 'Công thức',
+            excerpt: 'Dùng một ít nước cam hoặc sữa đặc cùng sả băm giúp thịt sườn khi nướng giữ được độ mềm ẩm và lên màu vàng đẹp.'
+        },
+        {
+            id: 4,
             title: 'Gợi ý 3 món sáng nhanh gọn dưới 500 kcal',
             date: '15/12/2026',
+            topic: 'Sức Khỏe',
             tag: 'Dinh dưỡng',
             excerpt: 'Bánh mì ốp la rau xanh, yến mạch chuối và bún gà xé là những lựa chọn vừa đủ năng lượng vừa dễ chuẩn bị.'
         },
         {
-            id: 3,
-            title: 'Ký sự ăn vặt chiều mưa Sài Gòn',
-            date: '08/12/2026',
-            tag: 'Review',
-            excerpt: 'Từ bánh tráng nướng giòn rụm đến ly trà đào cam sả mát lạnh, những món nhỏ bé nhưng làm ấm cả buổi chiều.'
+            id: 5,
+            title: 'Uống bao nhiêu nước mỗi ngày là đủ?',
+            date: '10/12/2026',
+            topic: 'Sức Khỏe',
+            tag: 'Dinh dưỡng',
+            excerpt: 'Bạn có thể ước lượng khoảng 30–35 ml nước cho mỗi kg cân nặng và tăng thêm nếu vận động nhiều hoặc thời tiết nóng.'
+        },
+        {
+            id: 6,
+            title: 'Mẹo cân bằng đĩa ăn theo quy tắc 1/2 – 1/4 – 1/4',
+            date: '05/12/2026',
+            topic: 'Sức Khỏe',
+            tag: 'Dinh dưỡng',
+            excerpt: 'Dành 1/2 đĩa cho rau củ, 1/4 cho tinh bột và 1/4 cho đạm giúp kiểm soát năng lượng dễ dàng mà không cần cân đo quá kỹ.'
         }
     ];
 
@@ -88,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- CHUYỂN TAB ĐĂNG KÝ / ĐĂNG NHẬP ---
-    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabButtons = document.querySelectorAll('.auth-tabs .tab-btn');
     const authPanels = document.querySelectorAll('.auth-panel');
     function activateAuthTab(tabId) {
         tabButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
@@ -310,7 +337,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const dietForm = document.getElementById('diet-form');
     const dietResult = document.getElementById('diet-result');
 
-
     if (dietForm && dietResult) {
         const lastBmi = getBmiHistory()[0];
         if (lastBmi) {
@@ -368,13 +394,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- BLOG ---
+    // --- BLOG (SUB MENU & LỌC THEO TOPIC) ---
     const blogList = document.getElementById('blog-list');
     const blogSearch = document.getElementById('blog-search');
     const blogEditor = document.getElementById('admin-blog-editor');
     const blogBanner = document.getElementById('blog-role-banner');
     const blogForm = document.getElementById('blog-post-form');
     const blogFeedback = document.getElementById('blog-feedback');
+    const topicTabs = document.querySelectorAll('[data-topic-filter]');
+    const submenuLinks = document.querySelectorAll('nav ul.submenu a[data-blog-topic]');
+
+    const TOPIC_MAP = {
+        'do-an': 'Đồ Ăn',
+        'suc-khoe': 'Sức Khỏe'
+    };
 
     function getPosts() {
         const raw = localStorage.getItem(BLOG_KEY);
@@ -391,6 +424,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (blogList) {
         const adminMode = isAdmin();
+        const urlTopicSlug = new URLSearchParams(window.location.search).get('topic');
+        let currentTopic = TOPIC_MAP[urlTopicSlug] || 'Tất cả';
+
         if (blogBanner) {
             if (adminMode) {
                 blogBanner.innerHTML = `<p>Chế độ <strong>Chủ trang web</strong>: Bạn có quyền viết và xóa bài blog.</p>`;
@@ -401,15 +437,27 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        const syncTopicUI = () => {
+            topicTabs.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.topicFilter === currentTopic);
+            });
+            submenuLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.blogTopic === currentTopic);
+            });
+        };
 
         const renderPosts = (query = '') => {
             const q = query.toLowerCase().trim();
             const posts = getPosts();
-            const filtered = posts.filter(p =>
-                p.title.toLowerCase().includes(q) ||
-                p.excerpt.toLowerCase().includes(q) ||
-                p.tag.toLowerCase().includes(q)
-            );
+            const filtered = posts.filter(p => {
+                const matchTopic = currentTopic === 'Tất cả' || p.topic === currentTopic;
+                const matchQuery =
+                    p.title.toLowerCase().includes(q) ||
+                    p.excerpt.toLowerCase().includes(q) ||
+                    p.tag.toLowerCase().includes(q) ||
+                    (p.topic || '').toLowerCase().includes(q);
+                return matchTopic && matchQuery;
+            });
 
             if (filtered.length === 0) {
                 blogList.innerHTML = `<p class="empty-msg">Không tìm thấy bài viết phù hợp...</p>`;
@@ -423,6 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="entry-meta">${escapeHTML(p.date)}</span>
                     </div>
                     <div class="entry-tags">
+                        <span class="tag-pill">${escapeHTML(p.topic || 'Đồ Ăn')}</span>
                         <span class="tag-pill">${escapeHTML(p.tag)}</span>
                     </div>
                     <p class="entry-notes">${escapeHTML(p.excerpt)}</p>
@@ -431,7 +480,28 @@ document.addEventListener('DOMContentLoaded', () => {
             `).join('');
         };
 
+        syncTopicUI();
         renderPosts();
+
+        topicTabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentTopic = btn.dataset.topicFilter;
+                syncTopicUI();
+                renderPosts(blogSearch ? blogSearch.value : '');
+            });
+        });
+
+        submenuLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                currentTopic = link.dataset.blogTopic;
+                syncTopicUI();
+                renderPosts(blogSearch ? blogSearch.value : '');
+                const slug = currentTopic === 'Đồ Ăn' ? 'do-an' : 'suc-khoe';
+                history.replaceState(null, '', `blog.html?topic=${slug}`);
+            });
+        });
+
         blogSearch?.addEventListener('input', (e) => renderPosts(e.target.value));
 
         blogForm?.addEventListener('submit', (e) => {
@@ -439,6 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!isAdmin()) return;
 
             const title = document.getElementById('blog-title').value.trim();
+            const topic = document.getElementById('blog-topic')?.value || 'Đồ Ăn';
             const tag = document.getElementById('blog-tag').value;
             const excerpt = document.getElementById('blog-excerpt').value.trim();
             if (!title || !excerpt) return;
@@ -446,7 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const posts = getPosts();
             const now = new Date();
             const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-            posts.unshift({ id: Date.now(), title, tag, date: dateStr, excerpt });
+            posts.unshift({ id: Date.now(), title, topic, tag, date: dateStr, excerpt });
             localStorage.setItem(BLOG_KEY, JSON.stringify(posts));
 
             blogForm.reset();

@@ -16,7 +16,13 @@
             <ul class="site-pages">
                 <li><a href="index.html">Trang chủ</a></li>
                 <li><a href="about.html">Giới thiệu</a></li>
-                <li><a href="blog.html" class="active">Blog</a></li>
+                <li class="has-submenu">
+                    <a href="blog.html" class="active">Blog</a>
+                    <ul class="submenu">
+                        <li><a href="blog.html?topic=do-an" data-blog-topic="Đồ Ăn">Đồ Ăn</a></li>
+                        	<li><a href="blog.html?topic=suc-khoe" data-blog-topic="Sức Khỏe">Sức Khỏe</a></li>
+                    </ul>
+                </li>
                 <li><a href="bmi.html">Tính BMI</a></li>
                 <li><a href="diet.html">Tư vấn ăn</a></li>
                 <li><a href="register.html">Đăng ký</a></li>
@@ -49,6 +55,13 @@
                                 <input type="text" id="blog-title" placeholder="Nhập tiêu đề bài viết..." required>
                             </div>
                             <div class="form-group">
+                                <label for="blog-topic">Chủ đề</label>
+                                <select id="blog-topic">
+                                    <option value="Đồ Ăn">Đồ Ăn</option>
+                                    <option value="Sức Khỏe">Sức Khỏe</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
                                 <label for="blog-tag">Chuyên mục</label>
                                 <select id="blog-tag">
                                     <option value="Công thức">Công thức</option>
@@ -66,6 +79,12 @@
                     <div id="blog-feedback" class="form-feedback" aria-live="polite"></div>
                 </section>
 
+                <div class="blog-topic-tabs" role="tablist" aria-label="Lọc theo chủ đề blog">
+                    <button type="button" class="tab-btn active" data-topic-filter="Tất cả">Tất cả</button>
+                    <button type="button" class="tab-btn" data-topic-filter="Đồ Ăn">Đồ Ăn</button>
+                    <button type="button" class="tab-btn" data-topic-filter="Sức Khỏe">Sức Khỏe</button>
+                </div>
+
                 <div class="search-bar">
                     <input type="text" id="blog-search" placeholder="Tìm bài viết blog...">
                 </div>
@@ -80,6 +99,20 @@
                     </a>
                     <span class="footer-site-name">Food.dash</span>
                 </div>
+
+                <div class="footer-links" role="navigation" aria-label="Liên kết nhanh">
+                    <div class="footer-col">
+                        <a href="index.html">Trang chủ</a>
+                        <a href="about.html">Giới thiệu</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                    <div class="footer-col">
+                        <a href="bmi.html">Tính BMI</a>
+                        <a href="diet.html">Tư vấn ăn</a>
+                        <a href="contact.html">Liên hệ</a>
+                    </div>
+                </div>
+
                 <div class="footer-meta">
                     <p>2026, FoodDiary, NPO</p>
                     <p>Trang web được tạo bởi Võ Đức Tài - CD25CNTT</p>

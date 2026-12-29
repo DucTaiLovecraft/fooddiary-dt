@@ -53,6 +53,20 @@ body {
     line-height: 0;
 }
 
+.brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.brand-logo-link {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    line-height: 0;
+}
+
 .brand-banner-logo {
     height: 64px;
     width: auto;
@@ -117,6 +131,50 @@ nav > ul > li > a.active {
     color: var(--text-color);
     font-weight: bold;
     padding-left: 10px;
+}
+
+/* Submenu Blog: ẩn mặc định, hiện khi hover hoặc focus-within */
+nav > ul > li.has-submenu {
+    position: relative;
+}
+
+nav ul.submenu {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: #464f47;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+nav > ul > li.has-submenu:hover > ul.submenu,
+nav > ul > li.has-submenu:focus-within > ul.submenu {
+    display: block;
+}
+
+nav ul.submenu > li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+nav ul.submenu > li:last-child {
+    border-bottom: none;
+}
+
+nav ul.submenu > li > a {
+    font-size: 10px;
+    padding: 5px 6px;
+    display: block;
+    color: #f1f6dc;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav ul.submenu > li > a:hover,
+nav ul.submenu > li > a.active {
+    background-color: var(--pg-color);
+    color: var(--text-color);
+    font-weight: bold;
 }
 
 article {
@@ -281,28 +339,45 @@ input:focus, select:focus, textarea:focus {
     font-weight: normal;
 }
 
-.auth-tabs {
+.auth-tabs,
+.blog-topic-tabs {
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
     margin-bottom: 14px;
 }
 
-.tab-btn {
-    background-color: var(--pg-color);
-    color: var(--text-color);
-    border: 1px solid var(--accent-2);
+.auth-tabs .tab-btn,
+.blog-topic-tabs .tab-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--accent-2);
+    color: #ffffff;
+    border: 1px solid var(--text-color);
     border-radius: 6px;
     padding: 7px 14px;
-    font-family: inherit;
+    font-family: "Fuzzy Bubbles", sans-serif;
     font-size: 12px;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    box-shadow: 0 3px 8px rgba(54, 61, 55, 0.14);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.tab-btn.active,
-.tab-btn:hover {
+.auth-tabs .tab-btn:hover,
+.blog-topic-tabs .tab-btn:hover {
     background-color: var(--text-color);
     color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(54, 61, 55, 0.22);
+}
+
+.auth-tabs .tab-btn.active,
+.blog-topic-tabs .tab-btn.active {
+    background-color: var(--pg-color);
+    color: var(--text-color);
+    font-weight: bold;
+    border-color: var(--text-color);
+    box-shadow: inset 0 0 0 1px var(--text-color);
 }
 
 .auth-hint {
@@ -423,6 +498,7 @@ input:focus, select:focus, textarea:focus {
     padding: 20px 0;
 }
 
+/* --- FOOTER --- */
 .site-footer {
     margin-top: auto;
     padding: 16px 50px 22px;
@@ -454,6 +530,37 @@ input:focus, select:focus, textarea:focus {
     font-weight: bold;
 }
 
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(96px, max-content));
+    justify-content: center;
+    column-gap: 14px;
+    margin-bottom: 10px;
+}
+
+.footer-links .footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.footer-links a {
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--accent-2);
+    background-color: var(--pg-color);
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-links a:hover {
+    background-color: var(--text-color);
+    color: #ffffff;
+}
+
 .footer-meta p {
     margin: 2px 0;
     font-size: 10px;
@@ -482,6 +589,22 @@ input:focus, select:focus, textarea:focus {
     }
 
     nav > ul > li:last-child {
+        border-right: none;
+    }
+
+    nav > ul > li.has-submenu:hover > ul.submenu,
+    nav > ul > li.has-submenu:focus-within > ul.submenu {
+        display: flex;
+        justify-content: center;
+    }
+
+    nav ul.submenu > li {
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.25);
+        flex: 1;
+    }
+
+    nav ul.submenu > li:last-child {
         border-right: none;
     }
 

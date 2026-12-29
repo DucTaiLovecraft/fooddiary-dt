@@ -81,15 +81,18 @@ document.addEventListener('DOMContentLoaded', () => {
             renderEntries();
 
             foodForm.reset();
-            foodDateInput.value = new Date().toISOString().split('T')[0];
-            document.getElementById('food-rating').value = '4';
+            if (foodDateInput) {
+                foodDateInput.value = new Date().toISOString().split('T')[0];
+            }
+            const ratingSelect = document.getElementById('food-rating');
+            if (ratingSelect) ratingSelect.value = '4';
         });
     }
 
-    navFilters.forEach(link => {
+    navFilters.forEach((link) => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
-            navFilters.forEach(item => item.classList.remove('active'));
+            navFilters.forEach((item) => item.classList.remove('active'));
             link.classList.add('active');
 
             currentFilter = link.dataset.filter;
@@ -105,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
             searchQuery = e.target.value.toLowerCase().trim();
             renderEntries();
         });
+
     }
 
     if (foodList) {
@@ -112,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.target.classList.contains('btn-delete')) {
                 const id = Number(e.target.dataset.id);
                 if (confirm('Xóa ghi chép món ăn này?')) {
-                    entries = entries.filter(item => item.id !== id);
+                    entries = entries.filter((item) => item.id !== id);
                     saveEntries();
                     renderEntries();
                 }
@@ -127,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function getFilteredEntries() {
-        return entries.filter(item => {
+        return entries.filter((item) => {
             const matchMeal = currentFilter === 'Tất cả' || item.meal === currentFilter;
             const matchSearch =
                 item.name.toLowerCase().includes(searchQuery) ||
@@ -151,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const headers = ['Ngày', 'Bữa', 'Tên món', 'Đánh giá (1-5)', 'Calo (kcal)', 'Ghi chú'];
-        const rows = list.map(item => [
+        const rows = list.map((item) => [
             formatDateVN(item.date),
             item.meal,
             item.name,
@@ -161,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ]);
 
         const csvContent = [headers, ...rows]
-            .map(row => row.map(sanitizeExcelCell).join(','))
+            .map((row) => row.map(sanitizeExcelCell).join(','))
             .join('\r\n');
 
         const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -210,6 +214,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (countAllEl) {
             countAllEl.textContent = entries.length;
         }
+        if (currentViewLabel) {
+            currentViewLabel.textContent = currentFilter;
+        }
 
         const filtered = getFilteredEntries();
         if (!foodList) return;
@@ -219,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        foodList.innerHTML = filtered.map(item => {
+        foodList.innerHTML = filtered.map((item) => {
             const stars = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
             const caloriesTag = item.calories ? `<span class="tag-pill">${item.calories} kcal</span>` : '';
             const imageHTML = item.image
