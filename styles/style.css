@@ -423,7 +423,6 @@ input:focus, select:focus, textarea:focus {
     padding: 20px 0;
 }
 
-/* --- FOOTER (BÁM ĐÁY #container, CHỮ NHỎ, 2 CỘT DỌC) --- */
 .site-footer {
     margin-top: auto;
     padding: 16px 50px 22px;
@@ -453,37 +452,6 @@ input:focus, select:focus, textarea:focus {
 .footer-site-name {
     font-size: 12px;
     font-weight: bold;
-}
-
-.footer-links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(96px, max-content));
-    justify-content: center;
-    column-gap: 14px;
-    margin-bottom: 10px;
-}
-
-.footer-links .footer-col {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-}
-
-.footer-links a {
-    padding: 3px 10px;
-    border-radius: 6px;
-    border: 1px solid var(--accent-2);
-    background-color: var(--pg-color);
-    color: var(--text-color);
-    text-decoration: none;
-    font-size: 10px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.footer-links a:hover {
-    background-color: var(--text-color);
-    color: #ffffff;
 }
 
 .footer-meta p {
