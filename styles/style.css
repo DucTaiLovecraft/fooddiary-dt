@@ -84,7 +84,7 @@ nav {
     border-radius: 10px;
     box-shadow: 0 8px 20px rgba(54, 61, 55, 0.18);
     width: 128px;
-    z-index: 9;
+    z-index: 20;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -93,13 +93,17 @@ nav:hover {
     box-shadow: 0 12px 24px rgba(54, 61, 55, 0.24);
 }
 
+nav ul,
+nav ul ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 nav > ul {
     background-color: var(--accent-2);
     margin: 12px;
-    padding: 0;
-    list-style: none;
     border-radius: 6px;
-    overflow: hidden;
 }
 
 nav > ul.site-pages {
@@ -108,6 +112,7 @@ nav > ul.site-pages {
 }
 
 nav > ul > li {
+    position: relative;
     border-bottom: 1px solid rgba(255, 255, 255, 0.65);
     text-align: center;
 }
@@ -133,18 +138,39 @@ nav > ul > li > a.active {
     padding-left: 10px;
 }
 
-/* Submenu Blog: ẩn mặc định, hiện khi hover hoặc focus-within */
-nav > ul > li.has-submenu {
-    position: relative;
+nav > ul > li:first-child > a {
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
 }
 
+nav > ul > li:last-child > a {
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* Submenu Blog: ẩn mặc định, bung ra ngoài bên phải thanh nav */
 nav ul.submenu {
     display: none;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    background-color: #464f47;
-    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    position: absolute;
+    top: -1px;
+    left: 100%;
+    min-width: 120px;
+    margin-left: 14px;
+    background-color: var(--text-color);
+    border: 1px solid var(--bg-color);
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(54, 61, 55, 0.24);
+    z-index: 30;
+}
+
+/* Cầu nối vô hình để rê chuột từ Blog sang submenu không bị tắt */
+nav ul.submenu::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -16px;
+    width: 16px;
+    height: 100%;
 }
 
 nav > ul > li.has-submenu:hover > ul.submenu,
@@ -153,8 +179,8 @@ nav > ul > li.has-submenu:focus-within > ul.submenu {
 }
 
 nav ul.submenu > li {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    text-align: left;
 }
 
 nav ul.submenu > li:last-child {
@@ -162,12 +188,23 @@ nav ul.submenu > li:last-child {
 }
 
 nav ul.submenu > li > a {
-    font-size: 10px;
-    padding: 5px 6px;
+    font-size: 11px;
+    padding: 7px 11px;
     display: block;
-    color: #f1f6dc;
+    color: #f9fcea;
     text-decoration: none;
+    white-space: nowrap;
     transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav ul.submenu > li:first-child > a {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+nav ul.submenu > li:last-child > a {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
 }
 
 nav ul.submenu > li > a:hover,
@@ -285,12 +322,14 @@ input:focus, select:focus, textarea:focus {
 }
 
 .btn-submit {
+    appearance: none;
+    -webkit-appearance: none;
     background-color: var(--accent-2);
     color: #ffffff;
     border: 1px solid var(--text-color);
     border-radius: 6px;
     padding: 7px 16px;
-    font-family: inherit;
+    font-family: "Fuzzy Bubbles", sans-serif;
     font-size: 12px;
     cursor: pointer;
     box-shadow: 0 3px 8px rgba(54, 61, 55, 0.14);
@@ -529,6 +568,38 @@ input:focus, select:focus, textarea:focus {
     font-size: 12px;
     font-weight: bold;
 }
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(96px, max-content));
+    justify-content: center;
+    column-gap: 14px;
+    margin-bottom: 10px;
+}
+
+.footer-links .footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.footer-links a {
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--accent-2);
+    background-color: var(--pg-color);
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-links a:hover {
+    background-color: var(--text-color);
+    color: #ffffff;
+}
+
 .footer-meta p {
     margin: 2px 0;
     font-size: 10px;
@@ -551,29 +622,25 @@ input:focus, select:focus, textarea:focus {
     }
 
     nav > ul > li {
-        flex: 1;
+        flex: 1 1 auto;
         border-bottom: none;
-        border-right: 1px solid white;
+        border-right: 1px solid rgba(255, 255, 255, 0.55);
     }
 
     nav > ul > li:last-child {
         border-right: none;
     }
 
-    nav > ul > li.has-submenu:hover > ul.submenu,
-    nav > ul > li.has-submenu:focus-within > ul.submenu {
-        display: flex;
-        justify-content: center;
+    nav ul.submenu {
+        top: 100%;
+        left: 0;
+        min-width: 140px;
+        margin-left: 0;
+        border-radius: 0 0 6px 6px;
     }
 
-    nav ul.submenu > li {
-        border-bottom: none;
-        border-right: 1px solid rgba(255, 255, 255, 0.25);
-        flex: 1;
-    }
-
-    nav ul.submenu > li:last-child {
-        border-right: none;
+    nav ul.submenu::before {
+        display: none;
     }
 
     #container {
